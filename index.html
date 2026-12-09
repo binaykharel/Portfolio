@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Binay Kharel</title>
-<meta name="claude:search" content="Personal academic website of a forestry researcher and graduate student. A clean white layout with a fixed profile sidebar holding the portrait, name, links and section navigation, and a scrolling main column with a landscape cover photo, about, research projects with photos and habitat maps, a publication, experience, skills and contact, plus a button that opens the CV in an on-page viewer. Also known as a portfolio, CV site or researcher homepage.">
+<meta name="description" content="Binay Kharel, forestry researcher and M.S. student in Natural Resources and Environmental Management at the University of Hawaiʻi at Mānoa, studying the belowground ecology of ʻiliahi (Hawaiian sandalwood).">
+<meta name="author" content="Binay Kharel">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -12,10 +13,10 @@
 /* VOICE clean, professional, quietly confident: a researcher's homepage
    IDEA a well-made academic profile: a calling card on the left, the body of work on the right
    PICTURE the Nepal valley cover across the top of the main column; field photos beside each section
-   COLOUR white ground, near-black ink, one deep forest green accent, soft grey rules
+   COLOUR forest green lead, Pacific teal support, koa wood and sand accents; sea-glass ground and wave lines for the island feel
    TYPE Manrope display + Inter text
    LAYOUT sticky profile sidebar + main column on laptops; on phones the profile becomes a header card */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1211);--panel:light-dark(#f5f7f6,#171b19);--ink:light-dark(#16191a,#e8ecea);--mute:light-dark(#5d6763,#9aa6a1);--line:light-dark(#e4e8e6,#262c29);--acc:light-dark(#17694a,#5fcf9a);--accbg:light-dark(#e7f3ed,#163226)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1415);--panel:light-dark(#f4fbfb,#152022);--ink:light-dark(#14202a,#e8f1f1);--mute:light-dark(#566770,#9fb3b6);--line:light-dark(#dcebec,#25353a);--acc:light-dark(#1d6b47,#6fd69a);--accbg:light-dark(#e3f2e8,#14301f);--coral:light-dark(#9c5a2c,#e09a6a);--coralbg:light-dark(#f6ece2,#2b1d14);--pink:light-dark(#9c5a2c,#e09a6a);--pinkbg:light-dark(#f6ece2,#2b1d14);--sun:light-dark(#a0661c,#e7b066);--sunbg:light-dark(#f8efdd,#2e2412);--leaf:light-dark(#0b7782,#4fd1c5);--leafbg:light-dark(#dcf3f2,#11333a);--sand:light-dark(#faf6ee,#1a1814);--sky:light-dark(#e6f4ef,#0f1a17)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -30,8 +31,10 @@ p{margin:0 0 14px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
 .page{display:grid;grid-template-columns:300px minmax(0,1fr);max-width:1240px;margin:0 auto;gap:clamp(32px,5vw,72px);padding:0 max(4vw,16px)}
 /* sidebar */
-aside{position:sticky;top:0;align-self:start;height:100svh;padding:40px 0;display:flex;flex-direction:column;gap:22px;overflow-y:auto}
-.pp{width:150px;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center 20%}
+aside{position:sticky;top:20px;align-self:start;height:calc(100svh - 40px);margin-top:20px;padding:32px 26px;display:flex;flex-direction:column;gap:20px;overflow-y:auto;border-radius:24px;background:linear-gradient(165deg,var(--accbg),var(--panel) 70%);border:1px solid var(--line)}
+.pp{width:140px;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center 20%;box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--acc),0 12px 30px rgba(0,0,0,.15)}
+.place{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);margin-top:10px}
+.place svg{width:14px;height:14px;fill:var(--acc)}
 aside h1{font-size:32px;font-weight:800}
 .role{color:var(--mute);font-size:15px;line-height:1.5;margin:6px 0 0}
 .toc{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:16px}
@@ -44,23 +47,35 @@ aside .cvbtn{justify-content:center}
 main{padding:40px 0 64px}
 section{padding:56px 0;border-top:1px solid var(--line)}
 .hero{padding-top:0;border-top:0}
-.cover{width:100%;aspect-ratio:16/7;object-fit:cover;object-position:center 60%;border-radius:16px}
-.lede{font-family:Manrope,system-ui,sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.3;letter-spacing:-.015em;margin:32px 0 22px;max-width:30em}
-.cta{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--acc);color:var(--bg);font-weight:600;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.coverbox{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(10,40,25,.18)}
+.cover{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:center 60%;display:block;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.06)}}
+.coverbox::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,25,15,0) 35%,rgba(5,25,15,.82))}
+.covertext{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(20px,3.5vw,40px);color:#fff}
+.hello{display:inline-block;font-size:14px;font-weight:600;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);margin-bottom:14px}
+.lede{font-family:Manrope,system-ui,sans-serif;font-size:clamp(21px,2.6vw,32px);font-weight:700;line-height:1.25;letter-spacing:-.015em;margin:0;max-width:26em;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;background:var(--acc);color:var(--bg);font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 35%,transparent)}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
+h2{display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:30px;height:30px;flex:none;border-radius:50% 0 50% 0;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 45%,#c9a24a));transform:rotate(-8deg)}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
 figure{margin:0}
 figcaption{font-size:13.5px;color:var(--mute);line-height:1.45;margin-top:8px}
-.zoom{width:100%;object-fit:cover;border-radius:12px;cursor:zoom-in;transition:opacity .2s}
-.zoom:hover{opacity:.9}
+.zoom{width:100%;object-fit:cover;border-radius:14px;cursor:zoom-in;transition:transform .3s,box-shadow .3s}
+.zoom:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,.18)}
 .trio img{aspect-ratio:4/5}
-.about{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px}
-.about p{max-width:62ch}
-.facts{list-style:none;margin:0;padding:20px;background:var(--panel);border-radius:14px;display:grid;gap:14px;align-content:start}
+.about{display:block}
+.about p{max-width:70ch;font-size:17.5px}
+.about p:first-child::first-letter{font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:3.2em;float:left;line-height:.9;margin:4px 10px 0 0;color:var(--acc)}
+.facts{list-style:none;margin:0;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;display:grid;gap:16px;align-content:start}
+.facts li{padding-left:16px;border-left:3px solid var(--acc)}
 .facts span{display:block;font-size:13px;font-weight:600;color:var(--mute)}
-.proj{background:var(--panel);border-radius:18px;padding:clamp(20px,3vw,32px);margin-bottom:20px}
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px);margin-bottom:22px;transition:box-shadow .3s}
+.proj:hover{box-shadow:0 16px 40px rgba(10,40,25,.1)}
+.proj.live{background:linear-gradient(160deg,var(--accbg),var(--panel) 55%)}
 .proj:last-child{margin-bottom:0}
 .status{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accbg);color:var(--acc);margin-bottom:12px}
 .status.done{background:var(--line);color:var(--mute)}
@@ -75,23 +90,37 @@ figcaption{font-size:13.5px;color:var(--mute);line-height:1.45;margin-top:8px}
 .bamboo img{aspect-ratio:4/3}
 .roots{margin-top:22px;background:var(--bg);border-radius:12px;padding:14px;border:1px solid var(--line)}
 .roots svg{width:100%;height:auto;display:block}
-.pub{border-left:3px solid var(--acc);padding:4px 0 4px 20px}
+.pub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;padding:clamp(20px,3vw,30px);border-radius:22px;background:var(--panel);border:1px solid var(--line)}
+.pubicon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--acc);color:var(--bg);font:800 13px Manrope,system-ui,sans-serif}
 .pub p{font-size:17px;max-width:70ch}
-.pub b{font-weight:600}
-.job{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}
-.job:first-of-type{border-top:0;padding-top:0}
-.when{font-size:14px;color:var(--mute);font-weight:500;white-space:nowrap;padding-top:2px}
+.pub b{font-weight:700}
+.journal{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accbg);color:var(--acc);margin-bottom:10px}
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--acc),var(--line))}
+.job{position:relative;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 24px;padding:0 0 30px}
+.job::before{content:"";position:absolute;left:-28px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.job:first-child::before{background:var(--acc);box-shadow:0 0 0 5px var(--accbg)}
+.when{font-size:14px;color:var(--acc);font-weight:600;white-space:nowrap;padding-top:2px}
 .job .meta{margin:2px 0 8px}
 .job ul{margin:0;padding-left:18px}
 .job li{margin-bottom:4px}
 .pics4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
 .pics4 img{aspect-ratio:3/4}
 .sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.sk div{border:1px solid var(--line);border-radius:14px;padding:20px}
-.sk h3{font-size:17px;margin-bottom:6px;color:var(--acc)}
+.sk div{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg);transition:transform .25s,box-shadow .25s,border-color .25s}
+.sk div:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(10,40,25,.1);border-color:var(--acc)}
+.sk h3{font-size:18px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.sk h3 i{width:34px;height:34px;border-radius:10px;background:var(--accbg);display:grid;place-items:center;flex:none}
+.sk h3 svg{width:18px;height:18px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sk p{margin:0;color:var(--mute)}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
+#contact{border-top:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:end;padding:clamp(24px,4vw,44px);border-radius:24px;color:#fff;background:linear-gradient(135deg,#0f4d36,#17694a 55%,#3f8a5a)}
+.foot h2{color:#fff;margin-bottom:12px}
+.foot h2::before{background:linear-gradient(135deg,#bfe8cf,#e3c27a)}
+.foot a{color:#fff}
+.foot .big{font:700 clamp(20px,2.4vw,28px) Manrope,system-ui,sans-serif;margin:0 0 10px}
 .foot p{margin:4px 0}
+.foot .small{color:#cfe6d9}
 .small{font-size:13.5px;color:var(--mute)}
 dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1100px)}
 dialog::backdrop{background:rgba(8,10,9,.9)}
@@ -105,9 +134,81 @@ dialog.cvd[open]{display:flex}
 .cvpages canvas{width:100%;max-width:900px;height:auto;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);border-radius:4px}
 .cvnote{color:var(--ink)!important;text-align:center;padding:40px 0}
 dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
+/* Hawaiian palette: ocean teal, sunset coral, hibiscus pink, plumeria yellow, leaf green */
+body{background:linear-gradient(180deg,var(--sky) 0,var(--bg) 520px,var(--bg) 75%,var(--sand) 100%)}
+aside{background:linear-gradient(170deg,var(--accbg) 0%,var(--bg) 45%,var(--sand) 100%);border:0;box-shadow:0 14px 40px rgba(10,90,100,.12)}
+aside::before{content:"";display:block;height:6px;margin:-32px -26px 6px;border-radius:24px 24px 0 0;background:linear-gradient(90deg,var(--acc),var(--leaf));flex:none}
+.pp{border:5px solid transparent;padding:4px;background:linear-gradient(var(--bg),var(--bg)) padding-box,conic-gradient(from 200deg,var(--acc),var(--leaf),var(--sun),var(--acc)) border-box;box-shadow:0 12px 30px rgba(10,90,100,.2)}
+.place svg{fill:var(--coral)}
+.toc a:hover,.toc a.on{background:var(--accbg);color:var(--acc)}
+.coverbox{box-shadow:0 20px 44px rgba(10,90,100,.22)}
+.coverbox::after{background:linear-gradient(180deg,rgba(4,35,30,0) 30%,rgba(4,35,30,.5) 60%,rgba(3,40,45,.82))}
+.hello{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35)}
+.btn{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 70%,var(--leaf)));color:#fff}
+.btn:hover{box-shadow:0 10px 22px rgba(10,124,134,.35)}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1.5px solid var(--acc)}
+.btn.ghost:hover{background:var(--accbg);color:var(--acc);box-shadow:none}
+h2::before{background:linear-gradient(135deg,var(--acc),var(--leaf))}
+#publications h2::before,#experience h2::before{background:linear-gradient(135deg,var(--acc),var(--sun))}
+section{border-top:0;position:relative}
+section+section::before{content:"";position:absolute;top:0;left:0;width:100%;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M0 6 Q15 0 30 6 T60 6 T90 6 T120 6' fill='none' stroke='%230b7782' stroke-opacity='.28' stroke-width='2'/%3E%3C/svg%3E") repeat-x 0 0/120px 12px}
+#contact::before{display:none}
+.about p:first-child::first-letter{color:var(--acc)}
+.facts{background:var(--sand);border-color:color-mix(in srgb,var(--sun) 25%,var(--line))}
+.facts li:nth-child(1){border-color:var(--acc)}
+.facts li:nth-child(2){border-color:var(--coral)}
+.facts li:nth-child(3){border-color:var(--sun)}
+.proj{border-color:color-mix(in srgb,var(--acc) 22%,var(--line))}
+.proj.live{background:linear-gradient(160deg,var(--accbg),var(--bg) 60%)}
+.proj:not(.live){background:linear-gradient(160deg,var(--coralbg),var(--sand) 60%);border-color:color-mix(in srgb,var(--coral) 22%,var(--line))}
+.proj:hover{box-shadow:0 18px 40px rgba(10,90,100,.14)}
+.status{background:var(--acc);color:#fff}
+.status.done{background:var(--coral);color:#fff}
+.proj:not(.live){background:linear-gradient(160deg,var(--sand),var(--bg) 70%)}
+.proj.live .chips li{border-color:color-mix(in srgb,var(--acc) 40%,transparent);color:var(--acc);font-weight:500}
+.proj:not(.live) .chips li{border-color:color-mix(in srgb,var(--coral) 40%,transparent);color:var(--coral);font-weight:500}
+.roots{background:var(--bg)}
+.pub{background:linear-gradient(160deg,var(--accbg),var(--bg) 65%);border-color:color-mix(in srgb,var(--acc) 25%,var(--line))}
+.pubicon{background:linear-gradient(135deg,var(--acc),var(--leaf));color:#fff}
+.journal{background:var(--acc);color:#fff}
+.pub a{color:var(--acc);font-weight:600}
+.tl::before{background:linear-gradient(var(--acc),var(--leaf),var(--sun))}
+.job:nth-child(1)::before{border-color:var(--acc);background:var(--acc);box-shadow:0 0 0 5px var(--accbg)}
+.job:nth-child(2)::before{border-color:var(--leaf)}
+.job:nth-child(3)::before{border-color:var(--sun)}
+.job:nth-child(1) .when{color:var(--acc)}
+.job:nth-child(2) .when{color:var(--leaf)}
+.job:nth-child(3) .when{color:var(--sun)}
+.sk div{--c:var(--acc);--cb:var(--accbg);border-top:4px solid var(--c)}
+.sk div:nth-child(2){--c:var(--leaf);--cb:var(--leafbg)}
+.sk div:nth-child(3){--c:var(--sun);--cb:var(--sunbg)}
+.sk div:nth-child(4){--c:var(--coral);--cb:var(--coralbg)}
+.sk h3 i{background:var(--cb)}
+.sk h3 svg{stroke:var(--c)}
+.sk div:hover{border-color:var(--c);box-shadow:0 14px 30px color-mix(in srgb,var(--c) 22%,transparent)}
+.foot{position:relative;overflow:hidden;background:linear-gradient(120deg,#0f4630 0%,#1d6b47 45%,#0b6e78 100%)}
+.foot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;opacity:.25;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30 Q25 10 50 30 T100 30 T150 30 T200 30 V60 H0Z' fill='%23fff'/%3E%3Cpath d='M0 44 Q25 28 50 44 T100 44 T150 44 T200 44 V60 H0Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/200px 60px repeat-x;pointer-events:none}
+.foot>*{position:relative;z-index:1}
+.foot h2::before{background:linear-gradient(135deg,#bfe8cf,#e7c27a)}
+.foot .small{color:#d3ebe0}
+.cvbar{background:linear-gradient(90deg,var(--accbg),var(--leafbg))}
+/* sidebar: no inner scrolling, compact so it fits the screen */
+aside{height:auto;overflow:visible;gap:14px;padding:26px 24px}
+aside::before{margin:-26px -24px 4px}
+.pp{width:112px}
+aside h1{font-size:28px}
+.role{font-size:14px}
+.place{margin-top:6px}
+.toc{padding-top:10px}
+.toc a{padding:5px 12px}
+.contact{margin-top:0;padding-top:12px}
+@media(min-width:961px) and (max-height:720px){aside{position:static}}
+@media(max-width:960px){aside::before{grid-column:1/-1;margin:-22px -22px 4px}}
 @media(max-width:960px){.page{grid-template-columns:minmax(0,1fr);gap:0}aside{position:static;height:auto;padding:28px 0 8px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px;align-items:center}.pp{width:96px}aside h1{font-size:28px}.toc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;padding-top:12px}.toc a{margin-left:0;padding:8px 10px;font-size:15px}.contact{grid-column:1/-1;margin-top:0;display:flex;flex-wrap:wrap;gap:6px 18px}.contact span{display:none}aside .cvbtn{grid-column:1/-1;justify-self:start}main{padding-top:20px}}
 @media(max-width:700px){.about,.pgrid{grid-template-columns:minmax(0,1fr)}.pics4{grid-template-columns:repeat(2,minmax(0,1fr))}.maps,.sk{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.cover{aspect-ratio:4/3}.trio{gap:6px}.trio figcaption{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.zoom{transition:none}}
+@media(max-width:960px){aside{margin-top:16px;padding:22px}.pp{border-width:4px;padding:3px}}
+@media(max-width:700px){.cover{aspect-ratio:4/5}.pub{grid-template-columns:minmax(0,1fr)}.pubicon{width:46px;height:46px}.about p:first-child::first-letter{font-size:2.6em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.zoom,.btn,.sk div{transition:none}.cover{animation:none}}
 </style>
 </head>
 <body>
@@ -117,11 +218,11 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-r
   <div>
     <h1>Binay Kharel</h1>
     <p class="role">Forestry researcher · M.S. student, Natural Resources and Environmental Management, University of Hawaiʻi at Mānoa</p>
+    <span class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Honolulu, Hawaiʻi</span>
   </div>
   <nav class="toc" aria-label="Sections">
     <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
   </nav>
-  <a class="btn cvbtn" href="Binay_Kharel_CV.pdf" target="_blank" rel="noopener">View CV</a>
   <div class="contact">
     <span>Get in touch</span>
     <a href="mailto:binayk@hawaii.edu">binayk@hawaii.edu</a>
@@ -131,8 +232,13 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-r
 
 <main>
   <section class="hero" id="home">
-    <img class="cover" src="images/4.jpg" alt="Terraced fields and a village in a green valley in Nepal under monsoon clouds">
-    <p class="lede">I study the belowground ecology of ʻiliahi (Hawaiian sandalwood), especially the root network between the ʻiliahi and its host.</p>
+    <div class="coverbox">
+      <img class="cover" src="images/4.jpg" alt="Terraced fields and a village in a green valley in Nepal under monsoon clouds">
+      <div class="covertext">
+        <span class="hello">Forestry researcher · Nepal → Hawaiʻi</span>
+        <p class="lede">I study the belowground ecology of ʻiliahi (Hawaiian sandalwood), especially the root network between the ʻiliahi and its host.</p>
+      </div>
+    </div>
     <div class="cta"><a class="btn" href="#research">View research</a><a class="btn ghost cvbtn" href="Binay_Kharel_CV.pdf" target="_blank" rel="noopener">View CV</a></div>
     <div class="trio">
       <figure><img class="zoom" src="images/10.jpg" alt="Binay measuring tree height with a rangefinder in a forest" data-cap="Measuring tree height in the forest"><figcaption>Measuring tree height in the forest</figcaption></figure>
@@ -148,17 +254,12 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-r
         <p>I am a forestry researcher from Nepal, now based in Honolulu. I am an M.S. student and graduate assistant at the University of Hawaiʻi at Mānoa, studying the roots of ʻiliahi (<i>Santalum paniculatum</i>).</p>
         <p>I earned my B.Sc. in Forestry at the Agriculture and Forestry University, Nepal, in 2023. Since then I have worked on forest management and restoration, agroforestry, and community forestry. My work connects forest ecology, soils, and the people who depend on forests.</p>
       </div>
-      <ul class="facts">
-        <li><span>Based in</span>Honolulu, Hawaiʻi · from Nepal</li>
-        <li><span>Now</span>M.S. student and graduate assistant, NREM, UH Mānoa</li>
-        <li><span>Degree</span>B.Sc. Forestry, Agriculture and Forestry University, Nepal (2023)</li>
-      </ul>
     </div>
   </section>
 
   <section id="research">
     <h2>Research</h2>
-    <article class="proj">
+    <article class="proj live">
       <div class="pgrid">
         <div>
           <span class="status">Ongoing</span>
@@ -217,13 +318,18 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-r
   <section id="publications">
     <h2>Publications</h2>
     <div class="pub">
+      <div class="pubicon" aria-hidden="true">2024</div>
+      <div>
+      <span class="journal">Advances in Bamboo Science · Peer-reviewed</span>
       <p><b>Kharel, B.</b>, Ayer, S., Kafle, S., Timilsina, S., Bhatta, K. P., Gautam, J., … &amp; Airee, J. (2024). Current and future habitat suitability modelling of <i>Bambusa teres</i> outside forest areas in Nepal under climate change scenarios. <i>Advances in Bamboo Science</i>, 9, 100112.</p>
       <a href="https://www.sciencedirect.com/science/article/pii/S2773139124000570" target="_blank" rel="noopener">Read the paper →</a>
+      </div>
     </div>
   </section>
 
   <section id="experience">
     <h2>Experience</h2>
+    <div class="tl">
     <div class="job">
       <span class="when">Present</span>
       <div><h3>Graduate Assistant</h3><div class="meta">University of Hawaiʻi at Mānoa (NREM)</div>
@@ -239,6 +345,7 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-r
       <div><h3>Research Intern</h3><div class="meta">Forest Research and Training Centre (FRTC), Kathmandu</div>
       <ul><li>Collected forest inventory data with Terrestrial LiDAR and DGPS in national permanent plots.</li><li>Contributed to the national bamboo resource assessment and built allometric equations for seven major tree species.</li><li>Ran soil tests (pH, texture, moisture, nutrients).</li></ul></div>
     </div>
+    </div>
     <div class="pics4">
       <figure><img class="zoom" src="images/1.jpg" alt="Binay leading a training session for a community forest user group" data-cap="Training community forest user group members, USAID Jal Jungle Project"><figcaption>Training community forest user group members, FECOFUN</figcaption></figure>
       <figure><img class="zoom" src="images/3.jpg" alt="Binay interviewing a farmer beside a maize field" data-cap="Talking with a farmer during a household survey"><figcaption>Talking with a farmer during a household survey</figcaption></figure>
@@ -250,17 +357,18 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-r
   <section id="skills">
     <h2>Skills</h2>
     <div class="sk">
-      <div><h3>Analysis</h3><p>R, species distribution and habitat suitability modelling, Microsoft Office</p></div>
-      <div><h3>Geospatial</h3><p>ArcGIS, GPS/DGPS, applied remote sensing</p></div>
-      <div><h3>Field and lab</h3><p>Terrestrial LiDAR, forest inventory, soil testing, tree physiology methods, dendrochronology</p></div>
-      <div><h3>Professional</h3><p>Team leadership, project management, community facilitation, EIA and report writing</p></div>
+      <div><h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i>Analysis</h3><p>R, species distribution and habitat suitability modelling, Microsoft Office</p></div>
+      <div><h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i>Geospatial</h3><p>ArcGIS, GPS/DGPS, applied remote sensing</p></div>
+      <div><h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12M12 12C12 7 8 4 4 4c0 5 3 8 8 8zM12 14c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg></i>Field and lab</h3><p>Terrestrial LiDAR, forest inventory, soil testing, tree physiology methods, dendrochronology</p></div>
+      <div><h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.8 3.5 6"/></svg></i>Professional</h3><p>Team leadership, project management, community facilitation, EIA and report writing</p></div>
     </div>
   </section>
 
   <section id="contact">
-    <h2>Contact</h2>
     <div class="foot">
       <div>
+        <h2>Contact</h2>
+        <p class="big">Get in touch about research or collaboration.</p>
         <p>Email: <a href="mailto:binayk@hawaii.edu">binayk@hawaii.edu</a></p>
         <p>LinkedIn: <a href="https://www.linkedin.com/in/binaykharel2000" target="_blank" rel="noopener">linkedin.com/in/binaykharel2000</a></p>
         <p>Honolulu, Hawaiʻi</p>
